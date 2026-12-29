@@ -2,8 +2,18 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>IronRob</title><meta name="theme-color" content="#0c0d0f">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png">
-<script>if(new URLSearchParams(location.search).has("app"))location.replace("https://claude.ai/artifact/FpZWe2rygoXydmy1MrnZCY")</script>
-<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;background:#0c0d0f;color:#f3f4f5;font:17px/1.5 system-ui,sans-serif;text-align:center}img{width:112px}button{font:700 17px system-ui;padding:14px 28px;border:0;border-radius:12px;background:#E4002B;color:#fff}p{margin:0;color:#9aa0a6}</style></head>
-<body><img src="icone-192.png" alt=""><b>IronRob</b><button id="b" hidden>Installer</button>
-<p>Si le bouton ne paraît pas : menu ⋮ de Chrome, « Add to home screen », puis « Install ».</p>
-<script>let e;const b=document.getElementById("b");addEventListener("beforeinstallprompt",x=>{x.preventDefault();e=x;b.hidden=false});b.onclick=()=>e.prompt()</script></body></html>
+<script>
+const PAGE="claude.ai/artifact/FpZWe2rygoXydmy1MrnZCY",APP=new URLSearchParams(location.search).has("app"),ANDROID=/Android/.test(navigator.userAgent);
+const lien=secours=>"intent://"+PAGE+"#Intent;scheme=https;package=com.anthropic.claude;"+(secours?"S.browser_fallback_url="+encodeURIComponent("https://"+PAGE)+";":"")+"end";
+// Depuis l'icône : ouvre l'app Claude. Si Chrome refuse sans geste, le bouton « Ouvrir » reste à l'écran.
+if(APP&&!ANDROID)location.replace("https://"+PAGE);
+if(APP&&ANDROID){addEventListener("load",()=>{location.href=lien(false)});document.addEventListener("visibilitychange",()=>{if(document.hidden)window.close()})}
+</script>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;background:#0c0d0f;color:#f3f4f5;font:17px/1.5 system-ui,sans-serif;text-align:center}img{width:112px}.b{font:700 17px system-ui;padding:14px 28px;border:0;text-decoration:none;border-radius:12px;background:#E4002B;color:#fff}p{margin:0;color:#9aa0a6}[hidden]{display:none}</style></head>
+<body><img src="icone-192.png" alt=""><b>IronRob</b>
+<a id="o" class="b" hidden>Ouvrir</a><button id="b" class="b" hidden>Installer</button>
+<p id="t">Si le bouton ne paraît pas : menu ⋮ de Chrome, « Add to home screen », puis « Install ».</p>
+<script>let e;const $=i=>document.getElementById(i);
+if(APP){$("o").href=lien(true);$("o").hidden=false;$("t").hidden=true}
+else{addEventListener("beforeinstallprompt",x=>{x.preventDefault();e=x;$("b").hidden=false});$("b").onclick=()=>e.prompt()}
+</script></body></html>
