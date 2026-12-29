@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex"><title>IronRob</title><meta name="theme-color" content="#0c0d0f">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png">
 <script>
-const PAGE="claude.ai/artifact/FpZWe2rygoXydmy1MrnZCY",APP=new URLSearchParams(location.search).has("app"),ANDROID=/Android/.test(navigator.userAgent);
+const PAGE="claude.ai/artifact/FpZWe2rygoXydmy1MrnZCY",APP=new URLSearchParams(location.search).has("app"),ANDROID=/Android/.test(navigator.userAgent)||/X11; Linux/.test(navigator.userAgent)&&navigator.maxTouchPoints>0;
 const lien=secours=>"intent://"+PAGE+"#Intent;scheme=https;package=com.anthropic.claude;"+(secours?"S.browser_fallback_url="+encodeURIComponent("https://"+PAGE)+";":"")+"end";
 // Depuis l'icône : ouvre l'app Claude. Si Chrome refuse sans geste, le bouton « Ouvrir » reste à l'écran.
 if(APP&&!ANDROID)location.replace("https://"+PAGE);
